@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: weather-mcp-server
+  ai:
+    mcp:
+      server:
+        enabled: true
+        protocol: STREAMABLE
+        name: weather-mcp-server
+        version: 0.0.1
+        type: SYNC
+        instructions: "This weather streamable server provides real-time notifications"
+        streamable-http:
+          mcp-endpoint: /mcp
+          keep-alive-interval: 30s
+        capabilities:
+          resource: true
+          tool: true
+          prompt: true
+          completion: true
+        resource-change-notification: true
+        prompt-change-notification: true
+        tool-change-notification: true
+        request-timeout: 30s
+server:
+  port: 8080
+custom:
+  weather:
+    endpoint: https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m
+logging:
+  level:
+    com.vce.demo.mcp: DEBUG
+    org.springframework.ai: DEBUG
